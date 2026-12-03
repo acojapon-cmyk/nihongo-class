@@ -12,6 +12,7 @@
     <label style="margin-top:0">課 / Lesson</label><select id="lsel"></select>
   </section>
   <div class="grid" style="gap:12px">
+    <a class="card tile big-tile" id="tSlide"><span class="ic">🖼</span><div><h3>スライド</h3><p>Lesson slides</p></div></a>
     <a class="card tile big-tile" id="tVocab"><span class="ic">🗂</span><div><h3>ことば カード</h3><p>Word cards</p></div></a>
     <a class="card tile big-tile" id="tQuiz"><span class="ic">❓</span><div><h3>クイズ</h3><p>Quiz</p></div></a>
     <a class="card tile big-tile" id="tRole"><span class="ic">🎭</span><div><h3>ロールプレイ</h3><p>Role play (conversation practice)</p></div></a>
@@ -33,6 +34,6 @@
 </main>
 <script src="data/index.js"></script><script src="js/app.js?v=20261126b"></script><script src="js/student.js?v=20261203"></script>
 <script>
-function go(n){ S.save(n); const q='?n='+n; S.$('tVocab').href='s-vocab.html'+q; S.$('tQuiz').href='s-quiz.html'+q; S.$('tRole').href='s-roleplay.html'+q; }
+function go(n){ S.save(n); const q='?n='+n; S.$('tSlide').href='s-slides.html'+q; S.$('tVocab').href='s-vocab.html'+q; S.$('tQuiz').href='s-quiz.html'+q; S.$('tRole').href='s-roleplay.html'+q; }
 S.select(S.$('lsel'), S.cur(), go); go(S.cur());
 </script></body></html>

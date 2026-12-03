@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スライド</title><link rel="stylesheet" href="css/style.css?v=20261126">
+<style>
+.view{position:relative;background:#111;border-radius:12px;overflow:hidden;touch-action:pan-y}
+.view img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#111}
+.view .hit{position:absolute;top:0;bottom:0;width:30%;cursor:pointer}.view .l{left:0}.view .r{right:0}
+.ctl{display:flex;gap:10px;align-items:center;justify-content:center;margin:10px 0}.ctl button{font-size:20px;padding:10px 22px}
+#cnt{min-width:90px;text-align:center;font-weight:700}
+</style></head><body>
+<main style="max-width:1000px">
+  <h1>スライド <span class="pill">Slides</span></h1>
+  <section class="card" style="margin-bottom:10px"><label style="margin-top:0">課 / Lesson</label><select id="lsel"></select></section>
+  <div class="view"><img id="img" alt="slide"><div class="hit l" id="hl"></div><div class="hit r" id="hr"></div></div>
+  <div class="ctl"><button id="prev">◀</button><span id="cnt"></span><button id="next">▶</button></div>
+  <p class="sub" style="text-align:center">← → キー / 画面の左右をタップ / Arrow keys or tap left/right</p>
+</main>
+<script src="data/index.js"></script><script src="js/app.js?v=20261126b"></script><script src="js/student.js?v=20261203"></script>
+<script>
+const KEY=(location.pathname.indexOf('/irodori/')>=0?'ir':'nj')+':sSlide:';
+let N=S.cur(), L=null, i=1, total=0;
+const pad=n=>String(n).padStart(2,'0');
+function show(){ if(!total) return; i=Math.max(1,Math.min(total,i)); S.$('img').src='slides/L'+pad(N)+'/s-'+pad(i)+'.jpg'; S.$('cnt').textContent=i+' / '+total; try{localStorage.setItem(KEY+N,String(i));}catch(e){}
+  [i+1,i+2].forEach(k=>{ if(k<=total){ const im=new Image(); im.src='slides/L'+pad(N)+'/s-'+pad(k)+'.jpg'; } }); }
+function load(n){ N=n; loadLesson(n,x=>{ L=x; total=(x&&x.slides&&x.slides.length)||0; let p=parseInt(new URLSearchParams(location.search).get('s'))||parseInt(localStorage.getItem(KEY+n)||'1')||1; i=p; if(!total){ S.$('cnt').textContent='スライドが ありません'; S.$('img').removeAttribute('src'); } else show(); }); }
+const go=d=>{ i+=d; show(); };
+S.$('prev').onclick=S.$('hl').onclick=()=>go(-1); S.$('next').onclick=S.$('hr').onclick=()=>go(1);
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key===' ') go(1); else if(e.key==='ArrowLeft') go(-1); });
+let sx=null; const v=document.querySelector('.view'); v.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true}); v.addEventListener('touchend',e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>50) go(dx<0?1:-1); });
+S.select(S.$('lsel'), N, n=>{ i=1; load(n); }); S.header('スライド'); load(N);
+</script></body></html>
