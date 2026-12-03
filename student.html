@@ -22,8 +22,15 @@
     <a class="card tile" href="kanji.html?st=1"><div class="ic">漢</div><h3>漢字</h3><p>Kanji N5–N3</p></a>
   </div>
   <p class="sub" style="margin-top:24px;font-size:13px">📱 スマホ・タブレットでも つかえます。🔊 の おとが でない ときは、おとを ONに してください。<br>Works on phones and tablets. Turn the sound on to hear 🔊.</p>
+  <section class="card" style="margin-top:24px">
+    <h2 style="margin:0 0 8px;font-size:18px">使用教材別学習サイト / By textbook</h2>
+    <div class="grid g3">
+      <a class="card tile" style="border-color:var(--accent);background:var(--accent-soft)" href="student.html"><h3>みんなの日本語</h3><p>Minna no Nihongo</p></a>
+      <a class="card tile" href="irodori/student.html"><h3>いろどり</h3><p>Irodori</p></a>
+    </div>
+  </section>
 </main>
-<script src="data/index.js"></script><script src="js/app.js?v=20261126b"></script><script src="js/student.js?v=20261127g"></script>
+<script src="data/index.js"></script><script src="js/app.js?v=20261126b"></script><script src="js/student.js?v=20261203"></script>
 <script>
 function go(n){ S.save(n); const q='?n='+n; S.$('tVocab').href='s-vocab.html'+q; S.$('tQuiz').href='s-quiz.html'+q; S.$('tRole').href='s-roleplay.html'+q; }
 S.select(S.$('lsel'), S.cur(), go); go(S.cur());
